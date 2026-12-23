@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --background: #090b10;
+  --panel: #10141d;
+  --muted: #929baa;
+  --line: #252b38;
+  --accent: #a5b4fc;
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: #f4f6fb;
+  font-family: Arial, Helvetica, sans-serif;
+}
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+.app-shell { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px; flex-shrink: 0; background: #0d1017;
+  border-right: 1px solid var(--line); padding: 22px 16px;
+  display: flex; flex-direction: column; gap: 18px;
+}
+.brand { font-size: 21px; font-weight: 750; letter-spacing: -.8px; }
+.brand span { color: var(--accent); }
+.new-chat, .secondary-button {
+  border: 1px solid var(--line); background: #171c27; color: #f4f6fb;
+  border-radius: 11px; padding: 11px 13px; text-align: left;
+}
+.new-chat:hover, .secondary-button:hover { background: #202737; }
+.sidebar-note { color: var(--muted); font-size: 12px; line-height: 1.6; margin-top: auto; }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  height: 64px; border-bottom: 1px solid var(--line); display: flex;
+  align-items: center; justify-content: space-between; padding: 0 26px;
+}
+.model-label { color: #c4cad6; font-size: 13px; }
+.content { width: min(850px, 100%); margin: 0 auto; padding: 38px 24px 160px; flex: 1; }
+.welcome { text-align: center; padding: 13vh 0 35px; }
+.welcome h1 { font-size: clamp(30px, 5vw, 48px); letter-spacing: -1.8px; margin: 0 0 12px; }
+.welcome p { color: var(--muted); margin: 0; }
+.message { display: flex; gap: 13px; margin: 26px 0; align-items: flex-start; }
+.avatar {
+  width: 31px; height: 31px; border-radius: 10px; flex-shrink: 0;
+  display: grid; place-items: center; background: #222b40; color: #c7d2fe; font-size: 12px; font-weight: bold;
+}
+.message.user .avatar { background: #28332d; color: #b8f2c8; }
+.message-body { min-width: 0; flex: 1; line-height: 1.7; overflow-wrap: anywhere; }
+.message-body p { margin: 0 0 12px; }
+.message-body pre { overflow-x: auto; background: #05070b; border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.message-body code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
+.composer-wrap {
+  position: fixed; bottom: 0; left: 260px; right: 0; padding: 18px 24px 22px;
+  background: linear-gradient(transparent, var(--background) 22%);
+}
+.composer { width: min(800px, 100%); margin: 0 auto; background: #131824; border: 1px solid #343c4c; border-radius: 17px; padding: 12px; box-shadow: 0 12px 50px #0008; }
+.composer textarea { width: 100%; resize: none; border: 0; outline: 0; background: transparent; color: white; min-height: 54px; max-height: 180px; padding: 7px; }
+.composer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 11px; }
+.composer-actions { display: flex; align-items: center; gap: 8px; }
+.power-select { background: #1b2231; color: #c4cad6; border: 1px solid #343c4c; border-radius: 10px; padding: 8px 10px; font-size: 11px; max-width: 190px; }
+.send-button { background: #c7d2fe; color: #101322; border: 0; border-radius: 10px; padding: 9px 15px; font-weight: 700; white-space: nowrap; }
+.send-button:disabled { opacity: .4; cursor: not-allowed; }
+.status { color: var(--muted); font-size: 12px; }
+.auth-panel { display: flex; gap: 8px; align-items: center; }
+.auth-panel input { width: 150px; background: #151a25; color: white; border: 1px solid var(--line); padding: 8px; border-radius: 8px; }
+.small-button { border: 1px solid var(--line); background: #171c27; color: white; border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+@media (max-width: 720px) {
+  .sidebar { width: 58px; padding: 18px 8px; align-items: center; }
+  .brand { font-size: 0; }.brand span { font-size: 18px; }
+  .new-chat { font-size: 0; padding: 11px; }.new-chat:after { content: "+"; font-size: 18px; }
+  .sidebar-note { display: none; }
+  .composer-wrap { left: 58px; padding: 12px; }
+  .topbar { padding: 0 14px; }
+  .content { padding: 24px 15px 140px; }
+  .auth-panel input { width: 110px; }
+}
